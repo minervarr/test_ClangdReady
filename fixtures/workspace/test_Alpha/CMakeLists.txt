@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.20)
+project(alpha_tests CXX)
+add_subdirectory(../src_Alpha alpha)
+add_executable(alpha_test main.cc)
+target_link_libraries(alpha_test PRIVATE alpha)

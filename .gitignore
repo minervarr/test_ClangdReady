@@ -1,0 +1,14 @@
+build/
+build-*/
+__pycache__/
+*.pyc
+
+# clangd-ready: compilation database links, cache and workspace config (never versioned)
+compile_commands.json
+.cache/
+.clangd
+
+# makepkg output
+packaging/arch/pkg/
+packaging/arch/src/
+*.pkg.tar.zst

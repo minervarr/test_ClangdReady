@@ -1,0 +1,34 @@
+# Maintainer: minervarr
+#
+# clangd-ready: C++ program, built from the local source tree (src_ClangdReady, a sibling repository
+# three folders above this file). The result is one .pkg.tar.zst that a user installs with
+#   sudo pacman -U clangd-ready-*.pkg.tar.zst
+# Build it with:  makepkg -f   (inside packaging/arch)
+pkgname=clangd-ready
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Creates one merged clangd compilation database for a workspace of CMake projects'
+arch=('x86_64' 'aarch64')
+url='https://github.com/minervarr/src_ClangdReady'
+license=('AGPL3')
+depends=('gcc-libs' 'cmake' 'clang')
+makedepends=('cmake' 'ninja')
+optdepends=('ninja: faster configure steps')
+options=('!debug')
+
+_src() { printf '%s' "$startdir/../../../src_ClangdReady"; }
+
+build() {
+  cmake -S "$(_src)" -B "$srcdir/build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build "$srcdir/build"
+}
+
+check() {
+  "$srcdir/build/clangd-ready" --version
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install "$srcdir/build"
+  install -Dm644 "$(_src)/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
